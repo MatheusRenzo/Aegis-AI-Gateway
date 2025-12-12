@@ -1,0 +1,11 @@
+{
+    "name": "aegis-backend",
+    "version": "1.0.0",
+    "description": "Aegis AI Gateway Backend Scripts",
+    "scripts": {
+        "start": "cd backend && .\\venv\\Scripts\\activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+        "dev": "cd backend && .\\venv\\Scripts\\activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+        "install": "cd backend && py -3.12 -m venv venv && .\\venv\\Scripts\\activate && pip install -r requirements.txt",
+        "setup": "cd backend && py -3.12 -m venv venv && .\\venv\\Scripts\\activate && pip install -r requirements.txt"
+    }
+}

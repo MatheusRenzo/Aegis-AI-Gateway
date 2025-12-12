@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Large model files
+*.gguf
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+
+# Python Virtual Env
+venv/
+env/
+.venv/
+backend/venv/
+
+# Next.js
+.next/
+out/
+wm-cli-asset/

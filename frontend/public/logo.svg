@@ -1,0 +1,79 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.3" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Glow -->
+  <path d="M64 10L20 30V60C20 85 38 106 64 118C90 106 108 85 108 60V30L64 10Z" 
+        fill="url(#glowGradient)" 
+        opacity="0.4"
+        filter="url(#glow)"/>
+
+  <!-- Main Shield -->
+  <path d="M64 12L22 31V60C22 84 39 104 64 116C89 104 106 84 106 60V31L64 12Z" 
+        fill="url(#shieldGradient)" 
+        stroke="none"/>
+
+  <!-- Inner Shield Detail -->
+  <path d="M64 20L30 36V60C30 80 44 96 64 106C84 96 98 80 98 60V36L64 20Z" 
+        fill="rgba(2, 6, 23, 0.7)" 
+        stroke="url(#shieldGradient)" 
+        stroke-width="1.5"/>
+
+  <!-- AI Neural Network Pattern -->
+  <!-- Central Node -->
+  <circle cx="64" cy="58" r="6" fill="#0ea5e9" opacity="0.9"/>
+  
+  <!-- Top Nodes -->
+  <circle cx="54" cy="42" r="3.5" fill="#38bdf8" opacity="0.8"/>
+  <circle cx="74" cy="42" r="3.5" fill="#38bdf8" opacity="0.8"/>
+  
+  <!-- Middle Nodes -->
+  <circle cx="46" cy="58" r="3.5" fill="#8b5cf6" opacity="0.8"/>
+  <circle cx="82" cy="58" r="3.5" fill="#8b5cf6" opacity="0.8"/>
+  
+  <!-- Bottom Nodes -->
+  <circle cx="54" cy="74" r="3.5" fill="#a78bfa" opacity="0.8"/>
+  <circle cx="74" cy="74" r="3.5" fill="#a78bfa" opacity="0.8"/>
+
+  <!-- Connection Lines -->
+  <line x1="64" y1="58" x2="54" y2="42" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  <line x1="64" y1="58" x2="74" y2="42" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  <line x1="64" y1="58" x2="46" y2="58" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  <line x1="64" y1="58" x2="82" y2="58" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  <line x1="64" y1="58" x2="54" y2="74" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  <line x1="64" y1="58" x2="74" y2="74" stroke="url(#shieldGradient)" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Cross connections -->
+  <line x1="54" y1="42" x2="46" y2="58" stroke="url(#shieldGradient)" stroke-width="1" opacity="0.4"/>
+  <line x1="74" y1="42" x2="82" y2="58" stroke="url(#shieldGradient)" stroke-width="1" opacity="0.4"/>
+  <line x1="46" y1="58" x2="54" y2="74" stroke="url(#shieldGradient)" stroke-width="1" opacity="0.4"/>
+  <line x1="82" y1="58" x2="74" y2="74" stroke="url(#shieldGradient)" stroke-width="1" opacity="0.4"/>
+
+  <!-- Lock Symbol (Security Element) -->
+  <rect x="59" y="82" width="10" height="8" rx="1" fill="#0ea5e9" opacity="0.9"/>
+  <path d="M61 82V78C61 76.3 62.3 75 64 75C65.7 75 67 76.3 67 78V82" 
+        stroke="#38bdf8" 
+        stroke-width="2" 
+        fill="none"
+        opacity="0.9"/>
+</svg>
