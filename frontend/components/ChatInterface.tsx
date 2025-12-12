@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { ReactNode } from "react";
 
 // Types
 interface Message {
@@ -96,9 +97,25 @@ const CopyButton = ({ content }: { content: string }) => {
     );
 };
 
+// Markdown Component Types
+interface CodeProps {
+    inline?: boolean;
+    className?: string;
+    children?: ReactNode;
+}
+
+interface ChildrenProps {
+    children?: ReactNode;
+}
+
+interface AnchorProps {
+    href?: string;
+    children?: ReactNode;
+}
+
 // Markdown Components
 const MarkdownComponents = {
-    code({ node, inline, className, children, ...props }: any) {
+    code({ inline, className, children, ...props }: CodeProps) {
         const match = /language-(\w+)/.exec(className || "");
         return !inline && match ? (
             <SyntaxHighlighter
@@ -106,7 +123,6 @@ const MarkdownComponents = {
                 language={match[1]}
                 PreTag="div"
                 className="rounded-lg my-4 text-sm"
-                {...props}
             >
                 {String(children).replace(/\n$/, "")}
             </SyntaxHighlighter>
@@ -116,31 +132,31 @@ const MarkdownComponents = {
             </code>
         );
     },
-    p({ children }: any) {
+    p({ children }: ChildrenProps) {
         return <p className="mb-4 last:mb-0 leading-7">{children}</p>;
     },
-    ul({ children }: any) {
+    ul({ children }: ChildrenProps) {
         return <ul className="list-disc list-inside mb-4 space-y-1 ml-3">{children}</ul>;
     },
-    ol({ children }: any) {
+    ol({ children }: ChildrenProps) {
         return <ol className="list-decimal list-inside mb-4 space-y-1 ml-3">{children}</ol>;
     },
-    li({ children }: any) {
+    li({ children }: ChildrenProps) {
         return <li className="leading-7">{children}</li>;
     },
-    h1({ children }: any) {
+    h1({ children }: ChildrenProps) {
         return <h1 className="text-2xl font-bold mb-4 mt-6 first:mt-0">{children}</h1>;
     },
-    h2({ children }: any) {
+    h2({ children }: ChildrenProps) {
         return <h2 className="text-xl font-bold mb-3 mt-5 first:mt-0">{children}</h2>;
     },
-    h3({ children }: any) {
+    h3({ children }: ChildrenProps) {
         return <h3 className="text-lg font-semibold mb-2 mt-4 first:mt-0">{children}</h3>;
     },
-    blockquote({ children }: any) {
+    blockquote({ children }: ChildrenProps) {
         return <blockquote className="border-l-4 border-aegis-500 pl-4 italic my-4 text-gray-300">{children}</blockquote>;
     },
-    a({ href, children }: any) {
+    a({ href, children }: AnchorProps) {
         return <a href={href} className="text-aegis-400 hover:text-aegis-300 underline" target="_blank" rel="noopener noreferrer">{children}</a>;
     },
 };
@@ -362,7 +378,7 @@ export default function ChatInterface() {
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
-            sendMessage(e as any);
+            sendMessage(e as unknown as FormEvent);
         }
     };
 
